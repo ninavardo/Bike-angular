@@ -1,0 +1,68 @@
+<section class="test-ride">
+  <p class="test-ride-text">
+    Ready to take the Electric Ivy or Ace for a spin? Electric test rides are now available in Amsterdam, Amstelveen,
+    Abcoude, Bussum, Den Haag, Nijmegen, Weesp, Wormerveer, Berlin, Hamburg and Munich. Schedule your test ride now
+    and we'll see you there.
+  </p>
+  <a routerLink="/leasing" class="book-btn">BOOK NOW</a>
+</section>
+
+<footer class="footer">
+  <button class="up-btn" appScrollTop>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 20V4M5 11l7-7 7 7"></path>
+    </svg>
+  </button>
+
+  <div class="footer-columns">
+    <div class="footer-col">
+      <h4>Explorer</h4>
+      <ul>
+        <li *ngFor="let link of exploreLinks">{{ link }}</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>About</h4>
+      <ul>
+        <li *ngFor="let link of aboutLinks">{{ link }}</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Help</h4>
+      <ul>
+        <li *ngFor="let link of helpLinks">{{ link }}</li>
+      </ul>
+    </div>
+
+    <div class="footer-col newsletter">
+      <h4>Join the ride.</h4>
+      <p class="newsletter-text">Sign up for our newsletter.</p>
+
+      <form #newsletterForm="ngForm" (ngSubmit)="onSubscribe(newsletterForm)">
+        <div class="email-row">
+          <input
+            type="email"
+            name="email"
+            placeholder="Enter your email address here"
+            [(ngModel)]="newsletterEmail"
+            #emailInput="ngModel"
+            required
+            email
+          />
+          <button type="submit" [disabled]="newsletterForm.invalid || !agreed">Subscribe</button>
+        </div>
+
+        <p class="footer-error" *ngIf="emailInput.invalid && emailInput.touched">Please enter a valid email address.</p>
+
+        <label class="agree-row">
+          <input type="checkbox" name="agree" [(ngModel)]="agreed" />
+          <span>By signing up, I agree to the <u>privacy policy</u> of Veloretti.</span>
+        </label>
+
+        <p class="footer-success" *ngIf="subscribed">Thank you for subscribing!</p>
+      </form>
+    </div>
+  </div>
+</footer>

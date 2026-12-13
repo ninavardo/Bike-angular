@@ -1,0 +1,146 @@
+.test-ride {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+  padding: 28px 60px;
+  background-color: #444546;
+  color: #ffffff;
+}
+
+.test-ride-text {
+  max-width: 560px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.book-btn {
+  background-color: #ffffff;
+  color: #151716;
+  border-radius: 30px;
+  padding: 12px 50px;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.footer {
+  position: relative;
+  background-color: #151716;
+  color: #ffffff;
+  padding: 60px 60px 80px 60px;
+}
+
+.up-btn {
+  position: absolute;
+  top: 24px;
+  right: 40px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background-color: #ffffff;
+  color: #151716;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-columns {
+  display: flex;
+  gap: 70px;
+}
+
+.footer-col h4 {
+  font-size: 16px;
+  font-weight: 400;
+  margin-bottom: 18px;
+}
+
+.footer-col li {
+  font-size: 11px;
+  color: #a8a8a8;
+  margin-bottom: 7px;
+}
+
+.newsletter {
+  margin-left: auto;
+  width: 340px;
+}
+
+.newsletter-text {
+  font-size: 11px;
+  margin-bottom: 18px;
+}
+
+.email-row {
+  display: flex;
+  border: 1px solid #ffffff;
+  border-radius: 30px;
+  overflow: hidden;
+  height: 38px;
+}
+
+.email-row input {
+  flex: 1;
+  background: none;
+  border: none;
+  color: #ffffff;
+  padding: 0 20px;
+  font-size: 11px;
+  outline: none;
+}
+
+.email-row button {
+  background-color: #ffffff;
+  border: none;
+  padding: 0 22px;
+  font-size: 12px;
+  border-radius: 30px;
+}
+
+.email-row button:disabled {
+  background-color: #cfcfcf;
+  cursor: not-allowed;
+}
+
+.agree-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 11px;
+}
+
+.footer-error {
+  color: #ff8d80;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.footer-success {
+  color: #8fe08f;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+@media (max-width: 900px) {
+  .test-ride {
+    flex-direction: column;
+    gap: 20px;
+    padding: 28px 20px;
+  }
+
+  .footer {
+    padding: 70px 20px 40px 20px;
+  }
+
+  .footer-columns {
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+
+  .newsletter {
+    margin-left: 0;
+    width: 100%;
+  }
+}
