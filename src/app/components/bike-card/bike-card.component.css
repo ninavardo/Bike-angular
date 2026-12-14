@@ -1,0 +1,78 @@
+.bike-card {
+  background-color: #ecedef;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.bike-name {
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.bike-name sup {
+  font-size: 9px;
+  margin-left: 4px;
+}
+
+.bike-price {
+  font-size: 13px;
+}
+
+.rider-height {
+  font-size: 13px;
+  margin: 8px 0 14px 0;
+}
+
+.image-box {
+  display: block;
+  overflow: hidden;
+}
+
+.image-box img {
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+}
+
+.electric-price {
+  font-size: 15px;
+  margin-top: 10px;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 22px;
+}
+
+.card-buttons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.color-dots {
+  display: flex;
+  gap: 12px;
+}
+
+.dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid #cfcfcf;
+  cursor: pointer;
+}
+
+.dot-selected {
+  outline: 2px solid #151716;
+  outline-offset: 3px;
+}

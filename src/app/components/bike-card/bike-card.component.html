@@ -1,0 +1,33 @@
+<div class="bike-card">
+  <div class="card-top">
+    <h3 class="bike-name">{{ bike.name }} <sup *ngIf="bike.tag">{{ bike.tag }}</sup></h3>
+    <span class="bike-price" *ngIf="bike.category !== 'electric'">From €{{ bike.price }}</span>
+  </div>
+
+  <p class="rider-height">
+    <span *ngIf="bike.category !== 'kids'">{{ bike.gender }} - </span>Rider height: {{ bike.riderHeight }}
+  </p>
+
+  <a [routerLink]="['/products', bike.id]" class="image-box">
+    <img [src]="bike.image" [alt]="bike.name" appHoverZoom [zoomSize]="1.05" />
+  </a>
+
+  <p class="electric-price" *ngIf="bike.category === 'electric'">€{{ bike.price }}</p>
+
+  <div class="card-bottom">
+    <div class="card-buttons">
+      <button class="btn-white" (click)="buyNow()">{{ added ? 'Added!' : 'Buy Now' }}</button>
+      <a [routerLink]="['/products', bike.id]" class="link-underline">Learn more</a>
+    </div>
+
+    <div class="color-dots">
+      <span
+        *ngFor="let color of bike.colors"
+        class="dot"
+        [ngClass]="{ 'dot-selected': color === selectedColor }"
+        [ngStyle]="{ 'background-color': color }"
+        (click)="chooseColor(color)"
+      ></span>
+    </div>
+  </div>
+</div>
