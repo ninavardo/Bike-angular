@@ -1,0 +1,78 @@
+<section class="hero" style="background-image: url('images/hero-home.jpg')">
+  <div class="hero-text">
+    <p class="small-label">VELORETTI BUSINESS</p>
+    <h1 class="hero-title">Bike Lease Plan For Employees.</h1>
+  </div>
+</section>
+
+<section class="split-section page-wrap">
+  <div class="split-image">
+    <img src="images/employee-man.jpg" alt="Man on a bike" appHoverZoom />
+  </div>
+  <div class="split-text">
+    <h2 class="section-title">Bike plans for employees.</h2>
+    <p class="section-paragraph">
+      Veloretti Electrics benefit both the environment and the health of your employees. Oh, and they look good too.
+      Cost-free for the employer and outside of the WKR.
+    </p>
+    <a routerLink="/leasing" class="text-link">Discover More</a>
+  </div>
+</section>
+
+<section class="image-banner" style="background-image: url('images/service-insurance.jpg')">
+  <div class="banner-text-left">
+    <h2 class="banner-title">Service, maintenance and insurance</h2>
+    <p class="banner-paragraph">
+      The lease includes an all-in service package. Throughout the entire 36 months, you are fully insured against
+      damage, theft and maintenance. In addition, you always have access to roadside assistance.
+    </p>
+  </div>
+</section>
+
+<section class="big-statement">
+  <h2>Designed in Amsterdam, handmade in Europe, personal in all cities.</h2>
+</section>
+
+<section class="image-banner made-for-you" style="background-image: url('images/made-for-you.jpg')">
+  <div class="banner-text-right">
+    <h2 class="banner-title">Made for you</h2>
+    <p class="banner-paragraph">
+      Elevate your ride with a bicycle that mirrors your unique style and personality. From an Ace Two electric bike
+      with the latest technology backed into a minimalist design, or a bright yellow Berlin for those who like to ride
+      light and have a craving for nostalgia. Our diverse range of models and colours cater to riders of all kinds.
+    </p>
+  </div>
+</section>
+
+<section class="explore">
+  <div class="explore-header">
+    <h3>Explore our bikes</h3>
+    <div class="arrows">
+      <button (click)="slideLeft()">&#8249;</button>
+      <button (click)="slideRight()">&#8250;</button>
+    </div>
+  </div>
+
+  <div class="explore-slider" #slider>
+    <div class="category-card" *ngFor="let item of categories">
+      <div class="category-top">
+        <h3>{{ item.title }}</h3>
+        <span>{{ item.price }}</span>
+      </div>
+
+      <div class="category-links">
+        <a *ngFor="let link of item.links" [routerLink]="['/products', link.id]">{{ link.label }}</a>
+        <span *ngIf="item.links.length === 0">Ages 1,5 to 8</span>
+      </div>
+
+      <div class="category-image">
+        <img [src]="item.image" [alt]="item.title" appHoverZoom [zoomSize]="1.05" />
+      </div>
+
+      <div class="category-buttons">
+        <a routerLink="/products" [queryParams]="{ category: item.category }" class="btn-white">Buy Now</a>
+        <a routerLink="/products" [queryParams]="{ category: item.category }" class="link-underline">Learn more</a>
+      </div>
+    </div>
+  </div>
+</section>
