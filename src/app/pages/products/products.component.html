@@ -1,0 +1,49 @@
+<section class="products-hero" style="background-image: url('images/products-hero.jpg')">
+  <div class="hero-text">
+    <p class="small-label">VELORETTI ELECTRIC</p>
+    <h1>This Is Two.</h1>
+    <p class="hero-sub">Introducing The All-New Ivy And Ace</p>
+  </div>
+</section>
+
+<section class="products-section page-wrap">
+  <div class="filter-bar">
+    <div class="category-tabs">
+      <button
+        *ngFor="let cat of categories"
+        class="tab-btn"
+        [ngClass]="{ 'tab-active': selectedCategory === cat.value }"
+        (click)="chooseCategory(cat.value)"
+      >
+        {{ cat.label }}
+      </button>
+    </div>
+
+    <div class="filter-inputs">
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Search bikes"
+        appFocusBorder
+        [(ngModel)]="searchText"
+        (input)="filterBikes()"
+      />
+      <select class="sort-select" [(ngModel)]="sortBy" (change)="filterBikes()">
+        <option value="default">Sort by</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="bike-grid" *ngIf="shownBikes.length > 0; else noBikes">
+    <app-bike-card *ngFor="let bike of shownBikes" [bike]="bike"></app-bike-card>
+  </div>
+
+  <ng-template #noBikes>
+    <div class="no-bikes">
+      <p>No bikes found for your search.</p>
+      <a routerLink="/products" class="link-underline">Show all bikes</a>
+    </div>
+  </ng-template>
+</section>
