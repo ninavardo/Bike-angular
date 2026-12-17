@@ -1,0 +1,59 @@
+<section class="login-page">
+  <div class="login-image" style="background-image: url('images/login-side.jpg')"></div>
+
+  <div class="login-box">
+    <div class="login-tabs">
+      <button [ngClass]="{ 'tab-active': isLogin }" (click)="switchMode(true)">Log in</button>
+      <button [ngClass]="{ 'tab-active': !isLogin }" (click)="switchMode(false)">Create account</button>
+    </div>
+
+    <p class="error-box" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <form *ngIf="isLogin" [formGroup]="loginForm" (ngSubmit)="onLogin()">
+      <h1>Welcome back.</h1>
+
+      <div class="field">
+        <input type="email" placeholder="Email address" formControlName="email" appFocusBorder />
+        <p class="error-text" *ngIf="l['email'].invalid && l['email'].touched">Please enter a valid email.</p>
+      </div>
+
+      <div class="field">
+        <input type="password" placeholder="Password" formControlName="password" appFocusBorder />
+        <p class="error-text" *ngIf="l['password'].invalid && l['password'].touched">Password must have at least 6 characters.</p>
+      </div>
+
+      <button type="submit" class="btn-dark" [disabled]="loginForm.invalid">Log in</button>
+    </form>
+
+    <form *ngIf="!isLogin" [formGroup]="registerForm" (ngSubmit)="onRegister()">
+      <h1>Join the ride.</h1>
+
+      <div class="field">
+        <input type="text" placeholder="First name" formControlName="firstName" appFocusBorder />
+        <p class="error-text" *ngIf="r['firstName'].invalid && r['firstName'].touched">First name is required.</p>
+      </div>
+
+      <div class="field">
+        <input type="text" placeholder="Last name" formControlName="lastName" appFocusBorder />
+        <p class="error-text" *ngIf="r['lastName'].invalid && r['lastName'].touched">Last name is required.</p>
+      </div>
+
+      <div class="field">
+        <input type="email" placeholder="Email address" formControlName="email" appFocusBorder />
+        <p class="error-text" *ngIf="r['email'].invalid && r['email'].touched">Please enter a valid email.</p>
+      </div>
+
+      <div class="field">
+        <input type="password" placeholder="Password" formControlName="password" appFocusBorder />
+        <p class="error-text" *ngIf="r['password'].invalid && r['password'].touched">Password must have at least 6 characters.</p>
+      </div>
+
+      <div class="field">
+        <input type="password" placeholder="Confirm password" formControlName="confirmPassword" appFocusBorder />
+        <p class="error-text" *ngIf="registerForm.hasError('notMatching') && r['confirmPassword'].touched">Passwords do not match.</p>
+      </div>
+
+      <button type="submit" class="btn-dark" [disabled]="registerForm.invalid">Create account</button>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,245 @@
+.leasing-intro {
+  padding-top: 60px;
+  padding-bottom: 50px;
+}
+
+.leasing-intro h1 {
+  font-size: 52px;
+  font-weight: 300;
+  line-height: 1.05;
+  margin-bottom: 40px;
+}
+
+.leasing-intro p {
+  max-width: 340px;
+  font-size: 12px;
+}
+
+.leasing-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 80px;
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+.leasing-reverse {
+  flex-direction: row-reverse;
+}
+
+.leasing-image {
+  width: 44%;
+  overflow: hidden;
+}
+
+.leasing-image img {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  background-color: #cfcfcf;
+}
+
+.leasing-text {
+  width: 38%;
+}
+
+.leasing-text h2 {
+  font-size: 36px;
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+
+.leasing-text p {
+  font-size: 12px;
+  color: #444444;
+}
+
+.steps li {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.step-circle {
+  flex: 0 0 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #e4e4e4;
+  margin-top: 3px;
+}
+
+.steps h4 {
+  font-size: 14px;
+  font-weight: 400;
+  margin-bottom: 4px;
+}
+
+.steps p {
+  font-size: 11px;
+  color: #999999;
+}
+
+.lease-bikes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 36px;
+  padding-top: 40px;
+  padding-bottom: 60px;
+}
+
+.lease-card {
+  background-color: #ecedef;
+  padding: 24px;
+}
+
+.lease-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.lease-card-top h3 {
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.lease-card-top sup {
+  font-size: 9px;
+}
+
+.lease-card-top span {
+  font-size: 13px;
+}
+
+.lease-card img {
+  width: 100%;
+  height: 260px;
+  object-fit: contain;
+  margin: 20px 0;
+}
+
+.reviews {
+  padding-top: 50px;
+  padding-bottom: 70px;
+}
+
+.reviews h2 {
+  font-size: 44px;
+  font-weight: 300;
+  margin-bottom: 40px;
+}
+
+.reviews-row {
+  display: flex;
+  gap: 26px;
+}
+
+.review-box {
+  flex: 1;
+  border: 1px solid #ececec;
+  padding: 24px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.review-name {
+  margin-top: 20px;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.contact {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 70px 20px;
+}
+
+.contact h2 {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 300;
+  margin-bottom: 36px;
+}
+
+.contact-form .field {
+  margin-bottom: 14px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  border: 1px solid #e3e3e3;
+  padding: 13px 14px;
+  font-size: 12px;
+  outline: none;
+  background-color: #ffffff;
+}
+
+.contact-form textarea {
+  resize: vertical;
+}
+
+.faq {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 40px 20px 110px 20px;
+}
+
+.faq h2 {
+  font-size: 64px;
+  font-weight: 300;
+  margin-bottom: 36px;
+}
+
+.faq-item {
+  border-top: 1px solid #e6e6e6;
+}
+
+.faq-item:last-child {
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px 0;
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.faq-answer {
+  padding-bottom: 20px;
+  font-size: 12px;
+  color: #888888;
+}
+
+@media (max-width: 900px) {
+  .leasing-intro h1 {
+    font-size: 34px;
+  }
+
+  .leasing-row,
+  .leasing-reverse,
+  .reviews-row {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .leasing-image,
+  .leasing-text {
+    width: 100%;
+  }
+
+  .lease-bikes {
+    grid-template-columns: 1fr;
+  }
+
+  .faq h2 {
+    font-size: 40px;
+  }
+}

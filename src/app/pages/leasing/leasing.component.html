@@ -1,0 +1,125 @@
+<section class="leasing-intro page-wrap">
+  <h1>Make your commute<br />the best part of your day.</h1>
+  <p>
+    Clean and timeless designs that make every ride a thrill. Wherever you're heading, our bikes are made to make your
+    daily commute a joy.
+  </p>
+</section>
+
+<section class="leasing-row page-wrap">
+  <div class="leasing-image">
+    <img src="images/leasing-free.jpg" alt="Bike saddle" appHoverZoom />
+  </div>
+  <div class="leasing-text">
+    <h2>Free of charge for employers</h2>
+    <p>
+      The bike plan is totally independent of the WKR and is free for you as an employer. The employee pays the lease
+      costs and you, as the employer, decide whether you want to contribute to the costs.
+    </p>
+  </div>
+</section>
+
+<section class="leasing-row leasing-reverse page-wrap">
+  <div class="leasing-image">
+    <img src="images/leasing-how.jpg" alt="Rider" appHoverZoom />
+  </div>
+  <div class="leasing-text">
+    <h2>How it works</h2>
+    <ul class="steps">
+      <li *ngFor="let step of steps">
+        <span class="step-circle"></span>
+        <div>
+          <h4>{{ step.title }}</h4>
+          <p>{{ step.text }}</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="lease-bikes page-wrap">
+  <div class="lease-card" *ngFor="let bike of electricBikes">
+    <div class="lease-card-top">
+      <h3>{{ bike.name }} <sup>{{ bike.tag }}</sup></h3>
+      <span>€69,07 NET/MONTH</span>
+    </div>
+    <img [src]="bike.image" [alt]="bike.name" />
+    <a [routerLink]="['/products', bike.id]" class="link-underline">View bike</a>
+  </div>
+</section>
+
+<section class="reviews page-wrap">
+  <h2>They talked about us</h2>
+  <div class="reviews-row">
+    <div class="review-box" *ngFor="let review of reviews">
+      <p>"{{ review.text }}"</p>
+      <p class="review-name">{{ review.name }}</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Get in touch</h2>
+
+  <div class="success-box" *ngIf="formSent">Thank you! We received your request and will contact you soon.</div>
+
+  <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="sendRequest()">
+    <div class="field">
+      <input type="text" placeholder="First name" formControlName="firstName" appFocusBorder />
+      <p class="error-text" *ngIf="f['firstName'].invalid && f['firstName'].touched">First name is required (min 2 letters).</p>
+    </div>
+
+    <div class="field">
+      <input type="text" placeholder="Last name" formControlName="lastName" appFocusBorder />
+      <p class="error-text" *ngIf="f['lastName'].invalid && f['lastName'].touched">Last name is required (min 2 letters).</p>
+    </div>
+
+    <div class="field">
+      <input type="email" placeholder="Email address" formControlName="email" appFocusBorder />
+      <p class="error-text" *ngIf="f['email'].invalid && f['email'].touched">Please enter a valid email address.</p>
+    </div>
+
+    <div class="field">
+      <input type="text" placeholder="Phone number" formControlName="phone" appFocusBorder />
+      <p class="error-text" *ngIf="f['phone'].invalid && f['phone'].touched">Please enter a valid phone number.</p>
+    </div>
+
+    <div class="field">
+      <input type="text" placeholder="Company name" formControlName="companyName" appFocusBorder />
+      <p class="error-text" *ngIf="f['companyName'].invalid && f['companyName'].touched">Company name is required.</p>
+    </div>
+
+    <div class="field">
+      <select formControlName="companySize">
+        <option value="" disabled>Company Size</option>
+        <option *ngFor="let size of companySizes" [value]="size">{{ size }}</option>
+      </select>
+      <p class="error-text" *ngIf="f['companySize'].invalid && f['companySize'].touched">Please choose a company size.</p>
+    </div>
+
+    <div class="field">
+      <input type="number" placeholder="Number of bikes" formControlName="numberOfBikes" appFocusBorder />
+      <p class="error-text" *ngIf="f['numberOfBikes'].invalid && f['numberOfBikes'].touched">Enter at least 1 bike.</p>
+    </div>
+
+    <div class="field">
+      <textarea placeholder="How can we help" formControlName="message" rows="7" appFocusBorder></textarea>
+      <p class="error-text" *ngIf="f['message'].invalid && f['message'].touched">Please write at least 10 characters.</p>
+    </div>
+
+    <button type="submit" class="btn-dark" [disabled]="contactForm.invalid">Send the request</button>
+  </form>
+</section>
+
+<section class="faq">
+  <h2>Any questions?</h2>
+  <div class="faq-list">
+    <div class="faq-item" *ngFor="let item of questions; let i = index">
+      <div class="faq-question" (click)="toggleQuestion(i)">
+        <span>{{ item.question }}</span>
+        <span class="faq-sign">{{ openQuestion === i ? '-' : '+' }}</span>
+      </div>
+      <p class="faq-answer" *ngIf="openQuestion === i">{{ item.answer }}</p>
+    </div>
+  </div>
+</section>
