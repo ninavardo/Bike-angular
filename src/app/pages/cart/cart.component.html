@@ -1,0 +1,42 @@
+<section class="cart-page page-wrap">
+  <h1>Your cart</h1>
+
+  <div class="success-box" *ngIf="orderPlaced">Thank you for your order!</div>
+
+  <div *ngIf="cartService.items.length > 0; else emptyCart">
+    <div class="cart-item" *ngFor="let item of cartService.items">
+      <div class="cart-image">
+        <img [src]="item.bike.image" [alt]="item.bike.name" />
+      </div>
+
+      <div class="cart-info">
+        <h3>{{ item.bike.name }} <sup *ngIf="item.bike.tag">{{ item.bike.tag }}</sup></h3>
+        <div class="cart-color">
+          <span>Colour</span>
+          <span class="dot" [ngStyle]="{ 'background-color': item.color }"></span>
+        </div>
+        <button class="remove-btn" (click)="remove(item)">Remove</button>
+      </div>
+
+      <div class="quantity-box">
+        <button (click)="decrease(item)">-</button>
+        <span>{{ item.quantity }}</span>
+        <button (click)="increase(item)">+</button>
+      </div>
+
+      <p class="cart-price">€ {{ item.bike.price * item.quantity }}</p>
+    </div>
+
+    <div class="cart-total">
+      <p>Total: <b>€ {{ cartService.getTotal() }}</b></p>
+      <button class="btn-dark checkout-btn" (click)="checkout()">Checkout</button>
+    </div>
+  </div>
+
+  <ng-template #emptyCart>
+    <div class="empty-cart" *ngIf="!orderPlaced">
+      <p>Your cart is empty.</p>
+      <a routerLink="/products" class="btn-white">Browse bikes</a>
+    </div>
+  </ng-template>
+</section>

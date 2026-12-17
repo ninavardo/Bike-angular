@@ -1,0 +1,107 @@
+<div *ngIf="bike; else notFound">
+  <section class="product-top">
+    <div class="product-image">
+      <img [src]="bike.image" [alt]="bike.name" />
+    </div>
+
+    <div class="product-info">
+      <div class="info-header">
+        <h1>{{ bike.name }} <sup *ngIf="bike.tag">{{ bike.tag }}</sup></h1>
+        <p class="price">€ {{ bike.price }}</p>
+      </div>
+
+      <div class="color-section">
+        <p class="color-label">Selected colour</p>
+        <div class="color-dots">
+          <span
+            *ngFor="let color of bike.colors"
+            class="dot"
+            [ngClass]="{ 'dot-selected': color === selectedColor }"
+            [ngStyle]="{ 'background-color': color }"
+            (click)="chooseColor(color)"
+          ></span>
+        </div>
+      </div>
+
+      <p class="klarna">3 interest-free payments with <b>Klarna.</b></p>
+      <p class="product-description">{{ bike.description }}</p>
+
+      <a href="#specifications" class="scroll-btn">Scroll to Specifications</a>
+
+      <button class="btn-dark" (click)="addToCart()">{{ added ? 'Added to cart!' : 'Add to cart' }}</button>
+
+      <div class="delivery">
+        <p>Shipping to the Netherlands, Belgium &amp; Germany only.</p>
+        <p class="delivery-time">Delivery time: 5-15 business days</p>
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="feature-banner"
+    style="background-image: url('images/feature-battery.jpg')"
+  >
+    <div class="feature-banner-text">
+      <h2>{{ features[0].title }}</h2>
+      <p>{{ features[0].text }}</p>
+    </div>
+  </section>
+
+  <section
+    class="feature-row"
+    *ngFor="let feature of features.slice(1); let i = index"
+    [ngClass]="{ 'feature-reverse': i % 2 === 1 }"
+  >
+    <div class="feature-image">
+      <img [src]="feature.image" [alt]="feature.title" appHoverZoom [zoomSize]="1.04" />
+    </div>
+    <div class="feature-text">
+      <h2>{{ feature.title }}</h2>
+      <p>{{ feature.text }}</p>
+    </div>
+  </section>
+
+  <section class="details page-wrap" id="specifications">
+    <h2 class="details-title">All in the details.</h2>
+
+    <div class="details-columns">
+      <div class="details-col">
+        <h3>Frame</h3>
+        <div class="spec-item" *ngFor="let spec of specs.frame">
+          <p class="spec-label">{{ spec.label }}</p>
+          <p class="spec-value">{{ spec.value }}</p>
+        </div>
+      </div>
+
+      <div class="details-col">
+        <h3>Components</h3>
+        <div class="spec-item" *ngFor="let spec of specs.components">
+          <p class="spec-label">{{ spec.label }}</p>
+          <p class="spec-value">{{ spec.value }}</p>
+        </div>
+      </div>
+
+      <div class="details-col">
+        <h3>Accessories</h3>
+        <div class="spec-item" *ngFor="let spec of specs.accessories">
+          <p class="spec-label">{{ spec.label }}</p>
+          <p class="spec-value">{{ spec.value }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="related page-wrap" *ngIf="relatedBikes.length > 0">
+    <h3 class="related-title">You might also like</h3>
+    <div class="related-grid">
+      <app-bike-card *ngFor="let item of relatedBikes" [bike]="item"></app-bike-card>
+    </div>
+  </section>
+</div>
+
+<ng-template #notFound>
+  <section class="not-found">
+    <h2>We could not find this bike.</h2>
+    <a routerLink="/products" class="btn-white">Back to all bikes</a>
+  </section>
+</ng-template>
